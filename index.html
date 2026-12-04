@@ -1419,15 +1419,16 @@ async function doInstall() { if (!installEvt) return; installEvt.prompt(); try {
 $("installBtn").onclick = doInstall; $("installSplash").onclick = doInstall;
 if ("serviceWorker" in navigator && document.querySelector('link[rel="manifest"]') && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 
-/* Caminho de volta: o Portal manda ?de=escola|semec|formador e o botão Voltar leva para a mesma área. */
+/* Caminho de volta: quem abre manda ?de=escola|semec|formador (Portal), area-escola|area-formador (áreas novas) ou professor (perfil do professor) e o botão Voltar leva para o mesmo lugar. */
 (function () {
-  var AREAS = { escola: ['escola.html', 'Área da Escola'], semec: ['semec.html', 'Área da SEMEC'], formador: ['formador.html', 'Área do Formador'] };
+  var AREAS = { escola: ['portalsemec_tgamt/escola.html', 'Área da Escola'], semec: ['portalsemec_tgamt/semec.html', 'Área da SEMEC'], formador: ['portalsemec_tgamt/formador.html', 'Área do Formador'],
+    'area-escola': ['area-da-escola/', 'Área da Escola'], 'area-formador': ['area-do-formador/', 'Área do Formador'], professor: ['quadro-de-servidores/', 'Meu perfil formativo'] };
   var de = '';
   try { de = new URLSearchParams(location.search).get('de') || ''; } catch (e) {}
   var a = AREAS[de], b = document.getElementById('voltaPortal');
   if (!a || !b) return;
-  b.href = 'https://formacaocontinuada-hue.github.io/portalsemec_tgamt/' + a[0];
-  b.title = 'Voltar para a ' + a[1];
+  b.href = 'https://formacaocontinuada-hue.github.io/' + a[0];
+  b.title = (a[1] === "Meu perfil formativo" ? "Voltar para o " : "Voltar para a ") + a[1];
 })();
 </script>
 
