@@ -1421,7 +1421,7 @@ if ("serviceWorker" in navigator && document.querySelector('link[rel="manifest"]
 
 /* Caminho de volta: quem abre manda ?de=escola|semec|formador (Portal), area-escola|area-formador (áreas novas) ou professor (perfil do professor) e o botão Voltar leva para o mesmo lugar. */
 (function () {
-  var AREAS = { escola: ['portalsemec_tgamt/escola.html', 'Área da Escola'], semec: ['portalsemec_tgamt/semec.html', 'Área da SEMEC'], formador: ['portalsemec_tgamt/formador.html', 'Área do Formador'],
+  var AREAS = { escola: ['area-da-escola/', 'Área da Escola'], semec: ['portalsemec_tgamt/semec.html', 'Área da SEMEC'], formador: ['area-do-formador/', 'Área do Formador'],
     'area-escola': ['area-da-escola/', 'Área da Escola'], 'area-formador': ['area-do-formador/', 'Área do Formador'], professor: ['quadro-de-servidores/', 'Meu perfil formativo'] };
   var de = '';
   try { de = new URLSearchParams(location.search).get('de') || ''; } catch (e) {}
